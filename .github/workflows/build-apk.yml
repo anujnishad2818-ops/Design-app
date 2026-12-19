@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -63,9 +66,23 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Upload VoltLab APK
+      - name: Prepare named APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk VoltLab-latest.apk
+
+      - name: Upload VoltLab APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: VoltLab-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: VoltLab-latest.apk
           retention-days: 30
+
+      - name: Publish Direct APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "VoltLab Latest APK"
+          body: "Installable Android APK (Android 7.0+ / Android 10+). Tap VoltLab-latest.apk below to download directly to your phone."
+          files: VoltLab-latest.apk
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
