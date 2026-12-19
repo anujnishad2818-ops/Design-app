@@ -1,0 +1,6 @@
+{
+  "name": "VoltLab",
+  "description": "Interactive circuit design workbench with realistic instruments, jumper wires, and real-time simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
